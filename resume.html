@@ -1,46 +1,3 @@
-<!-- <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Resume Category Prediction</title>
-    <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-    <div class="container">
-        <h1>Resume Screening AI System</h1>
-        <p>This system supports TXT and PDF files for upload.</p>
-        <form action="/pred" method="post" enctype="multipart/form-data">
-            <input type="file" name="resume" accept=".pdf, .txt" required>
-            <input type="submit" value="Submit">
-        </form>
-        {% if message %}
-        <p>{{ message }}</p>
-        {% endif %}
-        {% if predicted_category %}
-        <h2>Results</h2>
-        <p><strong>Category:</strong> {{ predicted_category }}</p>
-        <p><strong>Recommended Job:</strong> {{ recommended_job }}</p>
-        <p><strong>Name:</strong> {{ name }}</p>
-        <p><strong>Phone:</strong> {{ phone }}</p>
-        <p><strong>Email:</strong> {{ email }}</p>
-        <h3>Skills</h3>
-        <ul>
-            {% for skill in extracted_skills %}
-            <li>{{ skill }}</li>
-            {% endfor %}
-        </ul>
-        <h3>Education</h3>
-        <ul>
-            {% for edu in extracted_education %}
-            <li>{{ edu }}</li>
-            {% endfor %}
-        </ul>
-        {% endif %}
-    </div>
-    <script src="script.js"></script>
-</body>
-</html> -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -128,3 +85,4 @@
     <script src="script.js"></script>
 </body>
 </html>
+

@@ -1,0 +1,130 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Category Prediction</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Resume Screening AI System</h1>
+        <p>This system supports TXT and PDF files for upload.</p>
+        <form action="/pred" method="post" enctype="multipart/form-data">
+            <input type="file" name="resume" accept=".pdf, .txt" required>
+            <input type="submit" value="Submit">
+        </form>
+        {% if message %}
+        <p>{{ message }}</p>
+        {% endif %}
+        {% if predicted_category %}
+        <h2>Results</h2>
+        <p><strong>Category:</strong> {{ predicted_category }}</p>
+        <p><strong>Recommended Job:</strong> {{ recommended_job }}</p>
+        <p><strong>Name:</strong> {{ name }}</p>
+        <p><strong>Phone:</strong> {{ phone }}</p>
+        <p><strong>Email:</strong> {{ email }}</p>
+        <h3>Skills</h3>
+        <ul>
+            {% for skill in extracted_skills %}
+            <li>{{ skill }}</li>
+            {% endfor %}
+        </ul>
+        <h3>Education</h3>
+        <ul>
+            {% for edu in extracted_education %}
+            <li>{{ edu }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+    </div>
+    <script src="script.js"></script>
+</body>
+</html> -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Screening AI System</title>
+    <!-- Link to Google Fonts for a modern typeface -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Link to your stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main class="main-container">
+        <div class="card">
+            <div class="card-header">
+                <h1>Resume Screening AI</h1>
+                <p>Upload a resume (PDF or TXT) to automatically extract key information.</p>
+            </div>
+            
+            <form id="resume-form" action="/pred" method="post" enctype="multipart/form-data">
+                <label for="resume-file" class="file-input-label">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-upload-cloud"><path d="M20 17a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2z"/><path d="M12 12v9"/><path d="M16 16l-4-4-4 4"/></svg>
+                    <span class="file-label-text">Click to browse or drag & drop file</span>
+                    <input type="file" id="resume-file" name="resume" accept=".pdf, .txt" required>
+                </label>
+                <button type="submit" class="submit-btn">Analyze Resume</button>
+            </form>
+
+            <!-- Loader will be displayed here by JS -->
+            <div id="loader" class="loader-container" style="display: none;">
+                <div class="loader"></div>
+                <p>Analyzing... Please wait.</p>
+            </div>
+
+            {% if message %}
+            <p class="error-message">{{ message }}</p>
+            {% endif %}
+
+            {% if predicted_category %}
+            <div class="results-container">
+                <h2 class="results-title">Analysis Complete</h2>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <span class="info-label">Name</span>
+                        <span class="info-value">{{ name }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Category</span>
+                        <span class="info-value">{{ predicted_category }}</span>
+                    </div>
+                     <div class="info-item">
+                        <span class="info-label">Phone</span>
+                        <span class="info-value">{{ phone }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Email</span>
+                        <span class="info-value">{{ email }}</span>
+                    </div>
+                    <div class="info-item info-item-full">
+                        <span class="info-label">Recommended Job</span>
+                        <span class="info-value">{{ recommended_job }}</span>
+                    </div>
+                </div>
+
+                <h3>Extracted Skills</h3>
+                <div class="skills-list">
+                    {% for skill in extracted_skills %}
+                    <span class="skill-tag">{{ skill }}</span>
+                    {% endfor %}
+                </div>
+
+                <h3>Education</h3>
+                <ul class="education-list">
+                    {% for edu in extracted_education %}
+                    <li>{{ edu }}</li>
+                    {% endfor %}
+                </ul>
+                <a href="/" class="clear-button">Analyze Another</a>
+            </div>
+            {% endif %}
+        </div>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
